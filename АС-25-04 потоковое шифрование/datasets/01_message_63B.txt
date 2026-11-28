@@ -1,0 +1,1 @@
+Sensor 04 reports 23.8 degrees C; battery 91%; signal stable.
