@@ -82,7 +82,7 @@ namespace {
             state.Q[j] = s;
         }
     }
-    Word loadWord(const Bytes& data, std::size_t offset) {
+    Word loadWord(const Bytes& data, size_t offset) {
         return static_cast<Word>(data[offset])
             | (static_cast<Word>(data[offset + 1]) << 8)
             | (static_cast<Word>(data[offset + 2]) << 16)
@@ -109,6 +109,37 @@ namespace {
             InitOneStep(state);
         }
     }
+    void EncryptMessage(HC128State& state, const Bytes& input, Bytes& output) {
+        size_t pos = 0;
+        while (input.size() - pos >= 4) {
+            Word s = OneStep(state);
+            output[pos] = static_cast<unsigned char>(input[pos] ^ (s & 0xFFu));
+            output[pos + 1] = static_cast<unsigned char>(input[pos + 1] ^ ((s >> 8) & 0xFFu));
+            output[pos + 2] = static_cast<unsigned char>(input[pos + 2] ^ ((s >> 16) & 0xFFu));
+            output[pos + 3] = static_cast<unsigned char>(input[pos + 3] ^ (s >> 24));
+            pos += 4;
+        }
+
+        if (pos < input.size()) {
+            Word s = OneStep(state);
+            while (pos < input.size()) {
+                output[pos] = static_cast<unsigned char>(input[pos] ^ (s & 0xFFu));
+                s >>= 8;
+                ++pos;
+            }
+        }
+    }
+
+}
+void hc128(const Bytes& input, Bytes& output, const Bytes& key, const Bytes& iv) {
+    if (key.size() != 16 || iv.size() != 16) {
+        throw invalid_argument("HC-128 requires a 16-byte key and a 16-byte IV");
+    }
+    HC128State state;
+    Initialization(state, key, iv);
+    output.resize(input.size());
+    EncryptMessage(state, input, output);
+}
 
     
 
