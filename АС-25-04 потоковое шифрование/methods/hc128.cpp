@@ -88,6 +88,29 @@ namespace {
             | (static_cast<Word>(data[offset + 2]) << 16)
             | (static_cast<Word>(data[offset + 3]) << 24);
     }
+    void Initialization(HC128State& state, const Bytes& key, const Bytes& iv) {
+        Word W[1280];
+
+        for (unsigned i = 0; i < 4; ++i) {
+            W[i] = W[i + 4] = loadWord(key, 4 * i);
+            W[i + 8] = W[i + 12] = loadWord(iv, 4 * i);
+        }
+
+        for (unsigned i = 16; i < 1280; ++i) {
+            W[i] = f2(W[i - 2]) + W[i - 7] + f1(W[i - 15]) + W[i - 16] + i;
+        }
+
+        for (unsigned i = 0; i < 512; ++i) {
+            state.P[i] = W[i + 256];
+            state.Q[i] = W[i + 768];
+        }
+        state.counter = 0;
+        for (unsigned i = 0; i < 1024; ++i) {
+            InitOneStep(state);
+        }
+    }
+
+    
 
     
 
