@@ -177,7 +177,7 @@ int main(int argc, char* argv[]) {
         {"ChaCha20", chacha20, Bytes(32, 0x37), Bytes(12, 0)},
         //{"Trivium",  trivium,  Bytes(10, 0x37), Bytes(10, 0)},
         {"HC-128",   hc128,    Bytes(16, 0x37), Bytes(16, 0)},
-        // {"Rabbit",   rabbit,   Bytes(16, 0x37), Bytes(8, 0)},
+        {"Rabbit",   rabbit,   Bytes(16, 0x37), Bytes(8, 0)},
     };
     if (methods.empty()) {
         cout << "No methods connected. Uncomment a method in main.cpp after implementing it.\n";
