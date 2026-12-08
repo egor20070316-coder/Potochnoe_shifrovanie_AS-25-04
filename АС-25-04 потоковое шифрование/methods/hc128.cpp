@@ -82,6 +82,14 @@ namespace {
             state.Q[j] = s;
         }
     }
+    Word loadWord(const Bytes& data, std::size_t offset) {
+        return static_cast<Word>(data[offset])
+            | (static_cast<Word>(data[offset + 1]) << 8)
+            | (static_cast<Word>(data[offset + 2]) << 16)
+            | (static_cast<Word>(data[offset + 3]) << 24);
+    }
+
+    
 
     
 
