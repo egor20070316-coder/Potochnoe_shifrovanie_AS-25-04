@@ -174,8 +174,8 @@ void printResults(const vector<Method>& methods, const vector<double>& times, do
 int main(int argc, char* argv[]) {
     // Когда функция готова, снимите // со строки с её названием.
     vector<Method> methods = {
-        // {"ChaCha20", chacha20, Bytes(32, 0x37), Bytes(12, 0)},
-        // {"Trivium",  trivium,  Bytes(10, 0x37), Bytes(10, 0)},
+        {"ChaCha20", chacha20, Bytes(32, 0x37), Bytes(12, 0)},
+        //{"Trivium",  trivium,  Bytes(10, 0x37), Bytes(10, 0)},
         {"HC-128",   hc128,    Bytes(16, 0x37), Bytes(16, 0)},
         // {"Rabbit",   rabbit,   Bytes(16, 0x37), Bytes(8, 0)},
     };
