@@ -143,3 +143,11 @@ std::vector<uint8_t> trivium_crypt(const std::vector<uint8_t>& input,
     Trivium t(key, iv);
     return t.process(input);
 }
+void trivium(const std::vector<unsigned char>& input,
+             std::vector<unsigned char>& output,
+             const std::vector<unsigned char>& key,
+             const std::vector<unsigned char>& iv) {
+    Trivium cipher(key, iv);
+    output = input;
+    cipher.process(output.data(), output.size());
+}
