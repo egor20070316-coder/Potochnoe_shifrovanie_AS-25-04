@@ -70,5 +70,20 @@ namespace {
         state.counter = (state.counter + 1) % 1024;
         return s;
     }
+    void InitOneStep(HC128State& state) {
+        const unsigned j = state.counter % 512;
+        const bool updateP = state.counter < 512;
+
+        Word s = OneStep(state);
+        if (updateP) {
+            state.P[j] = s;
+        }
+        else {
+            state.Q[j] = s;
+        }
+    }
+
+    
+
 
     
